@@ -82,7 +82,7 @@ body {
     background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1), #ebf0eb), url('assets/merbabu-bg.jpg');
     background-position: center 25%; 
 }
-.banner.bg-logistik {
+.banner.bg-persiapan {
     background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1), #ebf0eb), url('assets/persiapan-bg.jpg');
     background-position: center 40%; 
 }
