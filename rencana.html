@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejak Langkah - Rencana Pendakian</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="pembuka-utama">
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="jelajah.html">Jelajah Gunung</a></li>
+                <li><a href="persiapan.html">Panduan Perlengkapan</a></li>
+                <li><a href="rencana.html" class="aktif">Rencana Pendakian</a></li>
+            </ul>
+        </nav>
+
+        <div class="banner bg-rencana">
+            <h1>Rencana Pendakian</h1>
+            <p>Catat dan Persiapkan Petualanganmu!</p>
+        </div>
+    </div>
+
+    <div class="pembungkus">
+        <div class="kotak-konten">
+            <h2>Buat Rencana Perjalanan</h2>
+            <p>Isi form di bawah ini untuk menyimpan draf rencana pendakian.</p>
+            
+            <form id="formPendakian" class="form-uas">
+                <div class="grup-input">
+                    <label for="namaPendaki">Nama Ketua Kelompok:</label>
+                    <input type="text" id="namaPendaki" required minlength="3" placeholder="Masukkan nama lengkap.">
+                </div>
+
+                <div class="grup-input">
+                    <label for="gunungTujuan">Gunung Tujuan:</label>
+                    <select id="gunungTujuan" required>
+                        <option value="">- Pilih Gunung -</option>
+                        <option value="Gunung Rinjani">Gunung Rinjani (3.726 mdpl)</option>
+                        <option value="Gunung Merbabu">Gunung Merbabu (3.142 mdpl)</option>
+                        <option value="Gunung Semeru">Gunung Semeru (3.676 mdpl)</option>
+                        <option value="Gunung Salak">Gunung Salak</option>
+                    </select>
+                </div>
+
+                <div class="grup-input">
+                    <label for="tanggalNaik">Tanggal Pendakian:</label>
+                    <input type="date" id="tanggalNaik" required>
+                </div>
+
+                <div class="grup-input">
+                    <label for="catatanLogistik">Catatan Tambahan / Logistik:</label>
+                    <textarea id="catatanLogistik" rows="4" placeholder="Contoh: Bawa tenda kapasitas 4, logistik untuk 3 hari."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Simpan Rencana</button>
+            </form>
+
+            <div id="notifSukses" class="notif-box" style="display: none;">
+                 Rencana pendakian berhasil disimpan!
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Jejak Langkah - UAS Web Client Development</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('formPendakian');
+        const notif = document.getElementById('notifSukses');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const dataTersimpan = localStorage.getItem('rencanaPendakian');
+            if (dataTersimpan) {
+                const data = JSON.parse(dataTersimpan);
+                document.getElementById('namaPendaki').value = data.nama || '';
+                document.getElementById('gunungTujuan').value = data.gunung || '';
+                document.getElementById('tanggalNaik').value = data.tanggal || '';
+                document.getElementById('catatanLogistik').value = data.catatan || '';
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); 
+
+            const nama = document.getElementById('namaPendaki').value;
+            const gunung = document.getElementById('gunungTujuan').value;
+            const tanggal = document.getElementById('tanggalNaik').value;
+            const catatan = document.getElementById('catatanLogistik').value;
+        
+            const objekRencana = { nama, gunung, tanggal, catatan };
+
+            localStorage.setItem('rencanaPendakian', JSON.stringify(objekRencana));
+
+            notif.style.display = 'block';
+            setTimeout(() => {
+                notif.style.fadeOut;
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
